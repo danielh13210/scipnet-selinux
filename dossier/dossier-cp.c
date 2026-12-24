@@ -10,5 +10,7 @@ int main(int argc, char** argv) {
   umask(0077);
   if(copy_file_sendfile(argv[1],argv[2])==-1) {
     printf("error: failed to copy file\n");
+    return 1;
   }
+  return 0;
 }

@@ -45,3 +45,35 @@ int copy_file_sendfile(const char *src, const char *dst) {
     if (close(out_fd) < 0) return -1;
     return 0;
 }
+
+int output_file(const char *src, int out_fd) {
+    int in_fd = open(src, O_RDONLY);
+    if (in_fd < 0) return -1;
+
+    struct stat st;
+    if (fstat(in_fd, &st) < 0) {
+        int saved = errno;
+        close(in_fd);
+        errno = saved;
+        return -1;
+    }
+
+    off_t offset = 0;
+    for (;;) {
+        ssize_t n = sendfile(out_fd, in_fd, &offset, 0x7ffff000);
+        if (n == 0) break;
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            int saved = errno;
+            close(in_fd);
+            errno = saved;
+            return -1;
+        }
+    }
+
+    if (close(in_fd) < 0) {
+        return -1;
+    }
+    return 0;
+}
+

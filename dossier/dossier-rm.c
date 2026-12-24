@@ -9,5 +9,7 @@ int main(int argc, char** argv) {
     printf("Usage: %s file\n",argv[0]);
     return 1;
   }
-  unlink(argv[1]);
+  if(unlink(argv[1])==-1){
+    printf("error: failed to delete file\n");
+  }
 }

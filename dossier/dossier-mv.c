@@ -7,5 +7,9 @@ int main(int argc, char** argv) {
     printf("Usage: %s source dest\n",argv[0]);
     return 1;
   }
-  rename(argv[1],argv[2]);
+  if(rename(argv[1],argv[2])==-1){
+    printf("error: failed to rename\n");
+    return 1;
+  }
+  return 0;
 }
