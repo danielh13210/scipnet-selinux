@@ -8,5 +8,7 @@ int main(int argc, char** argv) {
     return 1;
   }
   umask(0077);
-  copy_file_sendfile(argv[1],argv[2]);
+  if(copy_file_sendfile(argv[1],argv[2])==-1) {
+    printf("error: failed to copy file\n");
+  }
 }
