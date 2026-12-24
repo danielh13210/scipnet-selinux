@@ -19,6 +19,9 @@ type scp_file_t;
 files_type(scp_file_t)
 type scp_dir_t;
 files_type(scp_dir_t)
+allow user_t var_t:dir search;
+allow user_t scp_dir_t:dir { open read getattr };
+
 type dossier_exec_t;
 type dossier_t;
 application_domain(dossier_t, dossier_exec_t)
