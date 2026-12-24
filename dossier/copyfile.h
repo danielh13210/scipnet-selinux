@@ -1,0 +1,1 @@
+int copy_file_sendfile(const char *src, const char *dst);
