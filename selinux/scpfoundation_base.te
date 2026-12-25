@@ -34,8 +34,9 @@ allow dossier_t user_home_dir_t:dir { add_name search write remove_name };
 allow dossier_t user_home_t:dir { add_name search write remove_name };
 allow dossier_t root_t:dir search_dir_perms;
 allow dossier_t home_root_t:dir search_dir_perms;
-userdom_use_user_ptys(dossier_t)
-allow dossier_t sshd_t:fd use;
+#userdom_use_user_ptys(dossier_t)
+userdom_use_user_ttys(dossier_t)
+#allow dossier_t sshd_t:fd use;
 allow dossier_t local_login_t:fd use;
 type_transition dossier_t user_home_t:file scp_file_t;
 type_transition dossier_t user_home_dir_t:file scp_file_t;
@@ -51,14 +52,14 @@ application_domain(dossier_vim_t,dossier_vim_exec_t);
 role user_r types dossier_vim_t;
 domtrans_pattern(dossier_t,dossier_vim_exec_t,dossier_vim_t)
 allow dossier_vim_t var_t:dir { search };
-allow dossier_vim_t scp_dir_t:dir { open getattr read search };
 allow dossier_vim_t scp_file_t:file { create open getattr read write };
 allow dossier_vim_t user_home_dir_t:dir search;
 allow dossier_vim_t user_home_t:dir search;
 allow dossier_vim_t root_t:dir search_dir_perms;
 allow dossier_vim_t home_root_t:dir search_dir_perms;
-userdom_use_user_ptys(dossier_vim_t)
-allow dossier_vim_t sshd_t:fd use;
+#userdom_use_user_ptys(dossier_vim_t)
+userdom_use_user_ttys(dossier_vim_t)
+#allow dossier_vim_t sshd_t:fd use;
 allow dossier_vim_t local_login_t:fd use;
 type_transition dossier_vim_t user_home_t:file scp_file_t;
 type_transition dossier_vim_t user_home_dir_t:file scp_file_t;
