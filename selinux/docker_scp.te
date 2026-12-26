@@ -1,13 +1,13 @@
 policy_module(docker_scp,1)
 
 require {
-  type scp_dir_t;
+  type scp_object_t;
   type dockerd_t;
   type user_home_t;
   type user_home_dir_t;
 }
 
-allow dockerd_t scp_dir_t:dir { getattr mounton };
+allow dockerd_t scp_object_t:dir { getattr mounton };
 allow dockerd_t user_home_t:dir { getattr search };
 allow dockerd_t user_home_dir_t:dir { search };
 allow dockerd_t user_home_t:dir mounton;
