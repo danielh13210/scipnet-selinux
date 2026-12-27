@@ -16,7 +16,7 @@ int copy_file_sendfile(const char *src, const char *dst) {
         return -1;
     }
 
-    int out_fd = open(dst, O_WRONLY | O_CREAT | O_TRUNC, st.st_mode & 07777);
+    int out_fd = open(dst, O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (out_fd < 0) {
         int saved = errno;
         close(in_fd);
