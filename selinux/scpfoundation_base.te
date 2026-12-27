@@ -38,8 +38,6 @@ userdom_use_user_ttys(dossier_t)
 allow dossier_t local_login_t:fd use;
 type_transition dossier_t user_home_t:file scp_object_t;
 type_transition dossier_t user_home_dir_t:file scp_object_t;
-type_transition dossier_t user_home_t:dir user_home_t;
-type_transition dossier_t user_home_dir_t:dir user_home_t;
 allow dossier_t bin_t:dir search;
 allow dossier_t usr_t:dir search;
 allow dossier_t bin_t:lnk_file read;
@@ -59,9 +57,5 @@ allow dossier_vim_t home_root_t:dir search_dir_perms;
 userdom_use_user_ttys(dossier_vim_t)
 #allow dossier_vim_t sshd_t:fd use;
 allow dossier_vim_t local_login_t:fd use;
-type_transition dossier_vim_t user_home_t:file scp_object_t;
-type_transition dossier_vim_t user_home_dir_t:file scp_object_t;
-type_transition dossier_vim_t user_home_t:dir user_home_t;
-type_transition dossier_vim_t user_home_dir_t:dir user_home_t;
 allow dossier_vim_t usr_t:dir search;
 allow dossier_vim_t usr_t:file { open getattr read };
