@@ -1,3 +1,4 @@
 dossier/build/
+dossier/test/build
 selinux/*.pp
 selinux/tmp/
